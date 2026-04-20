@@ -2,7 +2,6 @@ pipeline {
     agent any
 
     environment {
-        // Fix PATH issue for user-installed Python tools (ruff)
         PATH = "/var/lib/jenkins/.local/bin:${env.PATH}"
     }
 
