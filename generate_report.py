@@ -220,6 +220,7 @@ th {{
 
 # STEP 7: Save HTML
 with open("ruff-report.html", "w") as f:
+    
     f.write(html)
 
 print("Report generated: ruff-report.html")
