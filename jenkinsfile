@@ -36,13 +36,13 @@ pipeline {
 
     post {
         always {
-            publishHTML(target: [
-                // reportDir: 'report',
-                reportFiles: 'ruff-report.html',
-                reportName: 'Ruff HTML Report',
-                keepAll: true,
+            publishHTML([
+                allowMissing: false,
                 alwaysLinkToLastBuild: true,
-                allowMissing: false
+                keepAll: true,
+                reportDir: '.',
+                reportFiles: 'ruff-report.html',
+                reportName: 'Ruff HTML Report'
             ])
         }
     }
