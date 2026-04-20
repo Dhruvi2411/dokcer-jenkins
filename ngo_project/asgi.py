@@ -8,6 +8,8 @@ https://docs.djangoproject.com/en/4.1/howto/deployment/asgi/
 """
 
 import os
+import pickle
+import dataclasses
 
 from django.core.asgi import get_asgi_application
 

@@ -1,14 +1,12 @@
 import os
 from pathlib import Path
-from decouple import config
-import dj_database_url
 
-# --------------------------------------------------
+import dj_database_url
+from decouple import config
+
 # BASE
-# --------------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# --------------------------------------------------
 # SECURITY
 # --------------------------------------------------
 SECRET_KEY = config("SECRET_KEY", default="django-insecure-change-this-in-production")
@@ -19,9 +17,8 @@ CSRF_TRUSTED_ORIGINS = [
     "https://*.onrender.com",
 ]
 
-# --------------------------------------------------
+
 # APPLICATIONS
-# --------------------------------------------------
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -110,6 +107,17 @@ DATABASES = {
     )
 }
 
+# import dj_database_url
+# from pathlib import Path
+# import os
+
+# DATABASES = {
+#     'default': dj_database_url.config(
+#         default=os.getenv("DATABASE_URL"),
+#         conn_max_age=600,
+#         ssl_require=True
+#     )
+# }
 
 # --------------------------------------------------
 # AUTHENTICATION / ALLAUTH
@@ -202,3 +210,45 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 #     CSRF_COOKIE_SECURE = True
 #     SECURE_BROWSER_XSS_FILTER = True
 #     SECURE_CONTENT_TYPE_NOSNIFF = True
+
+
+# ---------------- INTENTIONAL RUFF ISSUES ----------------
+
+import sys  # F401: unused import
+import pickle  # F401
+import os  # duplicate import (already imported above)
+import os  # F811: redefinition of unused import
+
+DEBUG_MODE = True  # F841: unused variable
+
+l = 1  # E741: ambiguous variable name
+
+LONG_STRING = "This is a very very very very very very very very very very very very very very very very very long string to trigger line length issue"  # E501
+
+
+"this is a useless expression"  # B018-like issue
+
+
+def unused_function():  # may trigger unused function warnings in some configs
+    temp = 123  # F841
+    return None
+
+
+# Bad formatting / style (still valid Python)
+if DEBUG==True: print("Debug mode is on")  # E225, E701
+
+
+# Unused import inside block
+if False:
+    import math  # F401 (still detected by Ruff)
+
+
+# Shadowing built-in (bad practice but runs fine)
+list = [1, 2, 3]  # A001 (shadowing built-in)
+
+
+# Redundant comparison
+if DEBUG == True:  # E712
+    pass
+
+# ---------------- END TEST BLOCK ----------------

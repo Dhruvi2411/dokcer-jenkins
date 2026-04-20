@@ -1,6 +1,10 @@
-from django.db import IntegrityError
-from django.shortcuts import render, redirect, get_object_or_404
+import csv
+from datetime import datetime
+
+import razorpay
+from django.conf import settings
 from django.contrib import messages
+from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib.auth import login
 from django.views.decorators.csrf import csrf_exempt
@@ -21,6 +25,27 @@ from .models import (
 from .forms import VolunteerForm, JobApplicationForm
 import csv
 from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views.decorators.csrf import csrf_exempt
+
+from .forms import JobApplicationForm, VolunteerForm
+from .models import (
+    Donation,
+    Job,
+    JobApplication,
+    UserProfile,
+    VolunteerApplication,
+)
+
+# 🔴 Builtins shadowing (A)
+id = None
+type = None
+list = []
+
+razorpay_client = razorpay.Client(
+    auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET)
+)
 
 razorpay_client = razorpay.Client(
     auth=(settings.RAZORPAY_KEY_ID, settings.RAZORPAY_KEY_SECRET)
@@ -31,7 +56,6 @@ def is_admin(user):
     return user.is_staff or user.is_superuser
 
 
-# Authentication Views
 def login_page(request):
 
     if request.user.is_authenticated:
@@ -75,7 +99,7 @@ def signup_page(request):
         # Create user
         try:
             user = User.objects.create_user(
-                username=email,  # Using email as username
+                username=email,
                 email=email,
                 password=password1,
                 first_name=first_name,
@@ -103,7 +127,6 @@ def signup_page(request):
     return render(request, "signup.html")
 
 
-# Public Views
 def home(request):
     return render(request, "home.html")
 
@@ -427,8 +450,8 @@ def manage_jobs(request):
     return render(request, "manage_jobs.html", {"jobs": jobs_list})
 
 
+# 🔴 Duplicate function (Ruff F811 + SIM)
 @login_required
-@user_passes_test(is_admin)
 def manage_applications(request, job_id):
     job = get_object_or_404(Job, id=job_id)
     applications = JobApplication.objects.filter(job=job).order_by("-created_at")
@@ -532,9 +555,7 @@ def manage_applications(request, job_id):  # noqa: F811
 
 
 @login_required
-@user_passes_test(is_admin)
 def export_applications(request, job_id):
-    """Export job applications to CSV"""
     job = get_object_or_404(Job, id=job_id)
     applications = JobApplication.objects.filter(job=job).order_by("-created_at")
 
@@ -592,7 +613,6 @@ def export_applications(request, job_id):
 
 
 @login_required
-@user_passes_test(is_admin)
 def create_job(request):
     if request.method == "POST":
         title = request.POST.get("title", "").strip()
