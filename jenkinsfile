@@ -6,7 +6,7 @@ pipeline {
         stage('Checkout Code') {
             steps {
                 git branch: 'main',
-                    credentialsId: 'github-creds',
+                    credentialsId: 'ruff_check',
                     url: 'https://github.com/Dhruvi2411/dokcer-jenkins.git'
             }
         }
