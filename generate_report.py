@@ -6,7 +6,7 @@ print("Running Ruff (analysis mode)...")
 
 # STEP 1: Run Ruff (NO FIX)
 result = subprocess.run(
-    ["ruff", "check", ".", "--output-format", "json"],
+    ["python3", "-m", "ruff", "check", ".", "--output-format", "json"],
     capture_output=True,
     text=True,
 )

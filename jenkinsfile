@@ -1,6 +1,11 @@
 pipeline {
     agent any
 
+    environment {
+        // Fix PATH issue for user-installed Python tools (ruff)
+        PATH = "/var/lib/jenkins/.local/bin:${env.PATH}"
+    }
+
     stages {
 
         stage('Checkout Code') {
@@ -11,12 +16,20 @@ pipeline {
             }
         }
 
+        stage('Install Dependencies') {
+            steps {
+                sh '''
+                python3 -m pip install --upgrade pip
+                python3 -m pip install ruff
+                '''
+            }
+        }
+
         stage('Run Script') {
             steps {
                 sh '''
-                    pip3 install --upgrade pip
-                    pip3 install ruff
-                    python3 generate_report.py'''
+                python3 generate_report.py
+                '''
             }
         }
     }
@@ -25,11 +38,11 @@ pipeline {
         always {
             publishHTML(target: [
                 reportDir: 'report',
-                reportFiles: 'ruff-report.html',
-                reportName: 'My HTML Report',
+                reportFiles: 'index.html',
+                reportName: 'Ruff HTML Report',
                 keepAll: true,
-                allowMissing: false,
-                alwaysLinkToLastBuild: true
+                alwaysLinkToLastBuild: true,
+                allowMissing: false
             ])
         }
     }
