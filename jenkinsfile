@@ -1,0 +1,48 @@
+pipeline {
+    agent any
+
+    environment {
+        PATH = "/var/lib/jenkins/.local/bin:${env.PATH}"
+    }
+
+    stages {
+
+        stage('Checkout Code') {
+            steps {
+                git branch: 'main',
+                    credentialsId: 'ruff_check',
+                    url: 'https://github.com/Dhruvi2411/dokcer-jenkins.git'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh '''
+                python3 -m pip install --upgrade pip
+                python3 -m pip install ruff
+                '''
+            }
+        }
+
+        stage('Run Script') {
+            steps {
+                sh '''
+                python3 generate_report.py
+                '''
+            }
+        }
+    }
+
+    post {
+        always {
+            publishHTML([
+                allowMissing: false,
+                alwaysLinkToLastBuild: true,
+                keepAll: true,
+                reportDir: '.',
+                reportFiles: 'ruff-report.html',
+                reportName: 'Ruff HTML Report'
+            ])
+        }
+    }
+}
