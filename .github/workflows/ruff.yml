@@ -24,7 +24,7 @@ jobs:
 
     - name: Run Ruff report script
       run: |
-        python ruff_report.py
+        python3 ruff_report.py
 
     - name: Upload Ruff Report
       if: always()
