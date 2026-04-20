@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ruff Report</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f6f8;
+}
+
+.header {
+    background: #2c3e50;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.container {
+    padding: 20px;
+}
+
+.cards {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    flex: 1;
+    padding: 15px;
+    color: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.total { background: #3498db; }
+.error { background: #e74c3c; }
+.failure { background: #f39c12; }
+.bug { background: #9b59b6; }
+
+.fix-box {
+    background: #ecf0f1;
+    padding: 15px;
+    border-left: 5px solid #27ae60;
+    margin-bottom: 20px;
+}
+
+code {
+    background: black;
+    color: #00ff9c;
+    padding: 10px;
+    display: block;
+    border-radius: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #34495e;
+    color: white;
+}
+
+.badge {
+    padding: 4px 8px;
+    border-radius: 5px;
+    color: white;
+}
+
+.Error { background: red; }
+.Failure { background: orange; }
+.BugRisk { background: purple; }
+.Info { background: gray; }
+
+.file {
+    font-family: monospace;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+    <h2>Ruff Lint Report</h2>
+</div>
+
+<div class="container">
+
+<div class="cards">
+    <div class="card total">
+        <h3>37</h3>
+        <p>Total Issues</p>
+    </div>
+    <div class="card error">
+        <h3>13</h3>
+        <p>Errors</p>
+    </div>
+    <div class="card failure">
+        <h3>15</h3>
+        <p>Failures</p>
+    </div>
+    <div class="card bug">
+        <h3>0</h3>
+        <p>Bug Risks</p>
+    </div>
+</div>
+
+<div class="fix-box">
+    <h3>How to Fix Issues</h3>
+    <p>Run the following command to automatically fix most issues:</p>
+    <code>ruff check . --fix</code>
+    <code>ruff format .</code>
+
+    <p>Then re-run the report to verify remaining issues.</p>
+</div>
+
+<table>
+<thead>
+<tr>
+    <th>File</th>
+    <th>Line</th>
+    <th>Rule</th>
+    <th>Severity</th>
+    <th>Message</th>
+</tr>
+</thead>
+
+<tbody>
+
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/admin.py</td>
+        <td>1</td>
+        <td class="rule">I001</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Import block is un-sorted or un-formatted</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/forms.py</td>
+        <td>1</td>
+        <td class="rule">I001</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Import block is un-sorted or un-formatted</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/forms.py</td>
+        <td>18</td>
+        <td class="rule">UP008</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Use `super()` instead of `super(__class__, self)`</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/management/commands/create_profiles.py/create_profiles.py</td>
+        <td>1</td>
+        <td class="rule">I001</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Import block is un-sorted or un-formatted</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/migrations/0001_initial.py</td>
+        <td>3</td>
+        <td class="rule">I001</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Import block is un-sorted or un-formatted</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/migrations/0002_remove_donation_donor_email_and_more.py</td>
+        <td>3</td>
+        <td class="rule">I001</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Import block is un-sorted or un-formatted</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/models.py</td>
+        <td>1</td>
+        <td class="rule">I001</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Import block is un-sorted or un-formatted</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/tests.py</td>
+        <td>1</td>
+        <td class="rule">F401</td>
+        <td><span class="badge Failure">Failure</span></td>
+        <td>`django.test.TestCase` imported but unused</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/views.py</td>
+        <td>2</td>
+        <td class="rule">F401</td>
+        <td><span class="badge Failure">Failure</span></td>
+        <td>`datetime.datetime` imported but unused</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/views.py</td>
+        <td>8</td>
+        <td class="rule">F401</td>
+        <td><span class="badge Failure">Failure</span></td>
+        <td>`django.contrib.auth.decorators.user_passes_test` imported but unused</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/views.py</td>
+        <td>10</td>
+        <td class="rule">F401</td>
+        <td><span class="badge Failure">Failure</span></td>
+        <td>`django.core.mail.send_mail` imported but unused</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/views.py</td>
+        <td>11</td>
+        <td class="rule">F401</td>
+        <td><span class="badge Failure">Failure</span></td>
+        <td>`django.db.IntegrityError` imported but unused</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/views.py</td>
+        <td>12</td>
+        <td class="rule">F401</td>
+        <td><span class="badge Failure">Failure</span></td>
+        <td>`django.db.models.Count` imported but unused</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/views.py</td>
+        <td>15</td>
+        <td class="rule">F401</td>
+        <td><span class="badge Failure">Failure</span></td>
+        <td>`django.utils.timezone` imported but unused</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/views.py</td>
+        <td>18</td>
+        <td class="rule">F401</td>
+        <td><span class="badge Failure">Failure</span></td>
+        <td>`.forms.VolunteerForm` imported but unused</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/views.py</td>
+        <td>24</td>
+        <td class="rule">F401</td>
+        <td><span class="badge Failure">Failure</span></td>
+        <td>`.models.VolunteerApplication` imported but unused</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/views.py</td>
+        <td>43</td>
+        <td class="rule">E712</td>
+        <td><span class="badge Error">Error</span></td>
+        <td>Avoid equality comparisons to `True`; use `request.user.is_authenticated:` for truth checks</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/views.py</td>
+        <td>110</td>
+        <td class="rule">E712</td>
+        <td><span class="badge Error">Error</span></td>
+        <td>Avoid equality comparisons to `True`; use `donor["show_name"]:` for truth checks</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/views.py</td>
+        <td>120</td>
+        <td class="rule">F841</td>
+        <td><span class="badge Failure">Failure</span></td>
+        <td>Local variable `is_active` is assigned to but never used</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/views.py</td>
+        <td>151</td>
+        <td class="rule">E722</td>
+        <td><span class="badge Error">Error</span></td>
+        <td>Do not use bare `except`</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/views.py</td>
+        <td>154</td>
+        <td class="rule">E711</td>
+        <td><span class="badge Error">Error</span></td>
+        <td>Comparison to `None` should be `cond is None`</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/views.py</td>
+        <td>171</td>
+        <td class="rule">E712</td>
+        <td><span class="badge Error">Error</span></td>
+        <td>Avoid equality comparisons to `True`; use `...:` for truth checks</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/core/views.py</td>
+        <td>232</td>
+        <td class="rule">F841</td>
+        <td><span class="badge Failure">Failure</span></td>
+        <td>Local variable `title` is assigned to but never used</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/ngo_project/settings.py</td>
+        <td>215</td>
+        <td class="rule">E402</td>
+        <td><span class="badge Error">Error</span></td>
+        <td>Module level import not at top of file</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/ngo_project/settings.py</td>
+        <td>215</td>
+        <td class="rule">I001</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Import block is un-sorted or un-formatted</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/ngo_project/settings.py</td>
+        <td>215</td>
+        <td class="rule">F401</td>
+        <td><span class="badge Failure">Failure</span></td>
+        <td>`sys` imported but unused</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/ngo_project/settings.py</td>
+        <td>216</td>
+        <td class="rule">E402</td>
+        <td><span class="badge Error">Error</span></td>
+        <td>Module level import not at top of file</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/ngo_project/settings.py</td>
+        <td>216</td>
+        <td class="rule">F401</td>
+        <td><span class="badge Failure">Failure</span></td>
+        <td>`pickle` imported but unused</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/ngo_project/settings.py</td>
+        <td>217</td>
+        <td class="rule">E402</td>
+        <td><span class="badge Error">Error</span></td>
+        <td>Module level import not at top of file</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/ngo_project/settings.py</td>
+        <td>218</td>
+        <td class="rule">E402</td>
+        <td><span class="badge Error">Error</span></td>
+        <td>Module level import not at top of file</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/ngo_project/settings.py</td>
+        <td>222</td>
+        <td class="rule">E741</td>
+        <td><span class="badge Error">Error</span></td>
+        <td>Ambiguous variable name: `l`</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/ngo_project/settings.py</td>
+        <td>231</td>
+        <td class="rule">F841</td>
+        <td><span class="badge Failure">Failure</span></td>
+        <td>Local variable `temp` is assigned to but never used</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/ngo_project/settings.py</td>
+        <td>236</td>
+        <td class="rule">E712</td>
+        <td><span class="badge Error">Error</span></td>
+        <td>Avoid equality comparisons to `True`; use `DEBUG:` for truth checks</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/ngo_project/settings.py</td>
+        <td>236</td>
+        <td class="rule">E701</td>
+        <td><span class="badge Error">Error</span></td>
+        <td>Multiple statements on one line (colon)</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/ngo_project/settings.py</td>
+        <td>241</td>
+        <td class="rule">F401</td>
+        <td><span class="badge Failure">Failure</span></td>
+        <td>`math` imported but unused</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/ngo_project/settings.py</td>
+        <td>249</td>
+        <td class="rule">E712</td>
+        <td><span class="badge Error">Error</span></td>
+        <td>Avoid equality comparisons to `True`; use `DEBUG:` for truth checks</td>
+    </tr>
+    
+    <tr>
+        <td class="file">/home/einfochips/docker+jenkins/ngo_project/urls.py</td>
+        <td>1</td>
+        <td class="rule">I001</td>
+        <td><span class="badge Info">Info</span></td>
+        <td>Import block is un-sorted or un-formatted</td>
+    </tr>
+    
+</tbody>
+
+</table>
+
+</div>
+</body>
+</html>
